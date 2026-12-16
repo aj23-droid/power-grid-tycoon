@@ -9,7 +9,8 @@ function buildShop(){
  const options=filterOptions();$('filterBar').hidden=!options.length;const sel=$('shopFilter');sel.replaceChildren();for(const [value,label] of options){let o=document.createElement('option');o.value=value;o.textContent=label;sel.append(o);}sel.value=filter;
  rows=[];$('shopList').replaceChildren();if(!isList)return;
  let list=tab==='equipment'?CONFIG.equipment:tab==='achievements'?CONFIG.awards:CONFIG.upgrades.filter(u=>tab==='efficiency'?u.kind.startsWith('speed:'):!u.kind.startsWith('speed:'));
- if(tab==='upgrades'&&filter==='manual')list=list.filter(u=>u.kind==='manual').sort((a,b)=>a.cost-b.cost);
+ if(tab==='upgrades'&&filter==='manual')list=list.filter(u=>u.kind==='manual');
+ if(tab==='upgrades'||tab==='efficiency')list.sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
  for(let e of list){let item;
  if(tab==='equipment')item=makeItem(e.name,'','','equip:'+e.id,()=>{let q=Game.buy(s,e,qty);if(q){log('Built '+q+' × '+e.name);update();save();}});
  else if(tab==='achievements'){item=makeItem(e.name,e.desc,'','★',()=>{});item.b.remove();}
