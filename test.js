@@ -16,7 +16,11 @@ assert.throws(()=>Game.validate({...s,cash:-1}));assert.equal(Game.restore({...s
 assert.ok(Game.awards(s).some(a=>a.id==='first'));assert.equal(Game.awards(s).length,0);
 let g=Game.fresh();g.earned=1000;g.cash=1e9;assert.ok(Grid.buy(g,Grid.infrastructure[1]));assert.ok(Grid.buy(g,Grid.infrastructure[3]));g.grid.contract=true;assert.equal(Grid.dispatch(g.grid,1100000,1),1000000);assert.equal(g.grid.stored,50000);assert.equal(Grid.dispatch(g.grid,950000,1),1000000);assert.equal(g.grid.stored,0);g.grid.points=25;assert.ok(Grid.study(g,Grid.research[0]));assert.ok(!Grid.study(g,Grid.research[0]));
 g.earned=1e11;g.owned.fusion=1;g.awards=['first'];assert.equal(Grid.prestige(g).grid.prestige,1);assert.equal(Grid.prestige(g).awards[0],'first');
-g.cash=1000;let earned=g.earned;assert.equal(Game.arcade(g,'coin',101,()=>0),null);assert.equal(Game.arcade(g,'coin',100,()=>0).net,90);assert.equal(Game.arcade(g,'dice',100,()=>.99).net,400);assert.equal(Game.arcade(g,'coin',100,()=>.9).net,-100);assert.equal(g.earned,earned);assert.equal(g.arcade.net,390);assert.equal(Game.validate(g).arcade.plays,3);
-let unique=new Set(CONFIG.awards.map(a=>a.id));assert.equal(unique.size,CONFIG.awards.length);assert.equal(CONFIG.upgrades.length,63);
+g.cash=1000;let earned=g.earned;assert.equal(Game.slot(g,101,()=>0),null);assert.equal(Game.slot(g,100,()=>0).net,1900);let seq=[0,0,.4];assert.equal(Game.slot(g,100,()=>seq.shift()).net,0);seq=[0,.4,.8];assert.equal(Game.slot(g,100,()=>seq.shift()).net,-100);assert.equal(g.earned,earned);assert.equal(g.arcade.net,1800);assert.equal(Game.validate(g).arcade.plays,3);
+let unique=new Set(CONFIG.awards.map(a=>a.id));assert.equal(unique.size,CONFIG.awards.length);assert.equal(CONFIG.upgrades.length,70);
 
 console.log('Economy, timing, upgrades, saves, grid, arcade and achievement tests passed.');
+
+let c=Game.fresh(0);c.cash=1e12;c.earned=1e12;c.owned.bike=1;c.owned.diesel=1;for(const id of ['crank','manual3','manual4','crank5','crank6','crank7','crank8','crank9','crank10','crank11'])assert.ok(Game.upgrade(c,CONFIG.upgrades.find(u=>u.id===id)));assert.ok(Game.interval(c,bike)<bike.cycle);assert.equal(Game.crankAssist(c),1.25);const before=c.cycles.bike;const duration=Game.interval(c,bike);const clicks=c.clicks;Game.click(c);assert.equal(c.clicks,clicks+1);assert.equal(c.cycles.bike,(before+1.25)%duration);assert.equal(Game.validate(c).upgrades.length,c.upgrades.length);
+let payoutSum=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)for(let d=0;d<6;d++){let t=Game.fresh();t.cash=10000;t.earned=5000;let r=[a/6+.001,b/6+.001,d/6+.001];payoutSum+=Game.slot(t,100,()=>r.shift()).payout;}assert.equal(payoutSum,21000);
+console.log('Crank scaling, save migration and all 216 slot combinations passed.');

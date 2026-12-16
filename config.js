@@ -105,3 +105,19 @@ for(const e of window.CONFIG.equipment){more.push({id:'build_'+e.id,name:'Commis
 for(const n of [10,25,50])more.push({id:'upgrades'+n,name:'Innovation '+n,desc:'Install '+n+' upgrades',test:s=>s.upgrades.length>=n});
 for(const n of [600,3600,36000,86400])more.push({id:'time'+n,name:'Grid uptime: '+(n/60)+' minutes',desc:'Operate for '+(n/60)+' minutes including offline production',test:s=>s.playSeconds>=n});
 more.push({id:'researchAll',name:'Research pioneer',desc:'Complete all four research projects',test:s=>s.grid.research.length>=4},{id:'gridAll',name:'Integrated grid',desc:'Own every infrastructure type',test:s=>Object.values(s.grid.owned).every(n=>n>0)},{id:'storage',name:'Energy reserve',desc:'Store 10,000 Wh',test:s=>s.grid.stored>=10000},{id:'prestige1',name:'A new beginning',desc:'Prestige once',test:s=>s.grid.prestige>=1},{id:'prestige5',name:'Power dynasty',desc:'Prestige five times',test:s=>s.grid.prestige>=5});
+
+// Manual crank progression also drives automatic equipment through a shared flywheel.
+const crankTiers=[
+ ['crank5','Flywheel crank',75000,3,1.10,.15,'manual4'],
+ ['crank6','Gear reduction',400000,3,1.15,.30,'crank5'],
+ ['crank7','Hydraulic crank',2500000,4,1.20,.45,'crank6'],
+ ['crank8','Servo-assisted crank',18000000,4,1.20,.60,'crank7'],
+ ['crank9','Industrial flywheel',150000000,5,1.25,.80,'crank8'],
+ ['crank10','Magnetic drive',1500000000,5,1.25,1.0,'crank9'],
+ ['crank11','Superconducting crank',20000000000,5,1.30,1.25,'crank10']
+];
+for(const [id,name,cost,factor,globalSpeed,advance,requires] of crankTiers)window.CONFIG.upgrades.push({id,name,cost,factor,globalSpeed,advance,requires,kind:'manual',desc:factor+'× manual output · '+Math.round((globalSpeed-1)*100)+'% faster auto cycle rate · '+advance+'s cycle assist per click (replaces prior assist)'});
+for(const u of window.CONFIG.upgrades){
+ if(u.kind.startsWith('speed:')){u.name=u.name.replace('Speed','Efficiency');u.desc='33% shorter cycle · 1.5× cycle speed';}
+}
+window.CONFIG.awards.push({id:'crankmaster',name:'Master machinist',desc:'Install the superconducting crank',test:s=>s.upgrades.includes('crank11')},{id:'allEfficiency',name:'Efficiency expert',desc:'Install all 27 generator efficiency upgrades',test:s=>window.CONFIG.equipment.every(e=>[1,2,3].every(t=>s.upgrades.includes(e.id+'_speed_'+t)))});

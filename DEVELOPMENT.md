@@ -1,3 +1,6 @@
+# v0.4 — Control room dashboard
+Viewport dashboard with paging and dedicated efficiency, grid and arcade views; seven more crank upgrades with global speed and manual cycle assist; three-reel virtual-currency slot machine; two more achievements. Existing save structure retained. Browser layout needs real-device verification; extremely small windows can scroll inside panels.
+
 # v0.3 — Long-haul economy
 Timed generators with visible progress, 54 generator-specific upgrades, two extra manual upgrades, expanded awards, slower progression, preserved awards on prestige, optional virtual-currency arcade with disclosed odds. Existing save migration and offline timing regression tests included. Prices are initial balancing choices; playtesting is still needed. Browser UI testing is not covered by the logic tests.
 
