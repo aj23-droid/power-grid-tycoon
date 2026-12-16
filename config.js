@@ -121,3 +121,5 @@ for(const u of window.CONFIG.upgrades){
  if(u.kind.startsWith('speed:')){u.name=u.name.replace('Speed','Efficiency');u.desc='33% shorter cycle · 1.5× cycle speed';}
 }
 window.CONFIG.awards.push({id:'crankmaster',name:'Master machinist',desc:'Install the superconducting crank',test:s=>s.upgrades.includes('crank11')},{id:'allEfficiency',name:'Efficiency expert',desc:'Install all 27 generator efficiency upgrades',test:s=>window.CONFIG.equipment.every(e=>[1,2,3].every(t=>s.upgrades.includes(e.id+'_speed_'+t)))});
+
+window.CONFIG.awards.push({id:'firstSale',name:'First energy sale',desc:'Sell stored energy on the exchange',test:s=>s.market.sales>0},{id:'energyTrader',name:'Energy merchant',desc:'Sell 1 million Wh of energy',test:s=>s.market.sold>=1e6});

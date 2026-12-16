@@ -1,3 +1,6 @@
+# v0.5 — Energy exchange
+Manual sale and inventory system; market prices on 30-second game clock; six fictional assets with trade fees and cost basis; purchased upgrade view; two energy sales awards. Offline generation now deposits stock. Inventory is an unlimited game abstraction; actual electricity would require storage. Existing balances retained, no double credit for old generation. Small screens can use panel scrolling. Browser visual verification and progression balancing remain outstanding.
+
 # v0.4 — Control room dashboard
 Viewport dashboard with paging and dedicated efficiency, grid and arcade views; seven more crank upgrades with global speed and manual cycle assist; three-reel virtual-currency slot machine; two more achievements. Existing save structure retained. Browser layout needs real-device verification; extremely small windows can scroll inside panels.
 
