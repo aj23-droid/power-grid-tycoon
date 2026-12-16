@@ -1,16 +1,12 @@
 # Development log
+## v0.2 — Grid expansion
+Added research points and four research upgrades, five infrastructure types, optional grid contracts with demand-limited sales and battery charging/discharging, repeating generation events, opt-in sound, prestige, and backwards-compatible saves. Existing core features remain. Economy and expansion logic tests are included.
+
 ## v0.1 — playable prototype
-Implemented: manual generator, nine automatic equipment types, passive income, escalating costs, bulk purchase, seven upgrades, seven awards, day/night scenery, animated original pixel art, responsive interface, local saving, offline earnings, export/import/reset.
+Manual generator, nine automatic equipment types, escalating prices, bulk purchase, seven upgrades, seven awards, day/night pixel art, responsive layout, local saves, offline income, export/import/reset.
 
-## Next steps
-- Add individual building placement and additional districts.
-- Add sound, more artwork and accessibility options.
-- Tune economy with playtesting; current values are a starting point, not a balanced release.
-- Add research, battery storage, electricity demand, substations and transmission networks.
-- Add prestige and grid events after core systems are balanced.
-
-## Known limitations
-- The scene shows one representative sprite per owned equipment type, with a quantity label for multiples.
-- Browser storage may be unavailable in private browsing or on file URLs; export saves manually if needed.
-- No cloud save, account system, real electrical simulation or multiplayer.
-- Offline earnings use the saved generation rate and are capped at 24 hours.
+## Next steps and limitations
+- Balance progression with real playtesting; all electrical quantities are game abstractions.
+- Add individual building placement, infrastructure sprites, multiple regions, more achievements, expanded sound and a richer technology tree.
+- Events are a deterministic cycle rather than randomized equipment failures; contracts and storage are simplified, not a real grid stability or SCADA simulation.
+- No accounts, cloud saves or multiplayer. Browser storage can be unavailable; export saves manually if needed. Offline earnings are capped at 24 hours.
