@@ -2,3 +2,6 @@
 
 /* Grid expansion */
 .expansion-body{padding:16px}.expansion-body h3{margin:18px 0 8px}.expansion-body p{margin:8px 0}.expansion-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #31434a}.expansion-row small{display:block;color:#a9babd;margin-top:4px}.expansion-row button{flex-shrink:0}.grid-controls{display:flex;gap:8px;flex-wrap:wrap}#gridContent[hidden],#gridLocked[hidden]{display:none}@media(max-width:480px){.expansion-row{align-items:flex-start;flex-direction:column}}
+
+/* Timed generators and optional arcade */
+.cycle-track{height:5px;margin-top:6px;background:#0e1c22;border-radius:4px;overflow:hidden;max-width:180px}.cycle-fill{height:100%;background:var(--green);transition:width .18s linear}.arcade summary{cursor:pointer;padding:16px 18px;font:700 12px monospace;color:var(--amber)}.arcade input{display:block;width:100%;max-width:220px;background:#10191e;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:5px;margin:8px 0}.arcade-games{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcade-games small{color:var(--muted);font-size:11px}#arcadeContent[hidden],#arcadeLocked[hidden]{display:none}#awardCount{margin:5px 0 0}@media(max-width:400px){.arcade-games{grid-template-columns:1fr}}

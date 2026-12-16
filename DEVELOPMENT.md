@@ -1,3 +1,6 @@
+# v0.3 — Long-haul economy
+Timed generators with visible progress, 54 generator-specific upgrades, two extra manual upgrades, expanded awards, slower progression, preserved awards on prestige, optional virtual-currency arcade with disclosed odds. Existing save migration and offline timing regression tests included. Prices are initial balancing choices; playtesting is still needed. Browser UI testing is not covered by the logic tests.
+
 # Development log
 ## v0.2 — Grid expansion
 Added research points and four research upgrades, five infrastructure types, optional grid contracts with demand-limited sales and battery charging/discharging, repeating generation events, opt-in sound, prestige, and backwards-compatible saves. Existing core features remain. Economy and expansion logic tests are included.
