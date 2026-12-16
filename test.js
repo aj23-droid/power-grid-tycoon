@@ -33,3 +33,6 @@ let inv=Game.fresh(0);inv.market.seed=123;inv.cash=10000;inv.earned=5000;assert.
 inv.playSeconds=300;assert.ok(Market.price(inv,'copper')!==25);assert.equal(Market.history(inv,'copper').length,11);assert.equal(Market.price(Game.validate(inv),'copper'),Market.price(inv,'copper'));
 let off=Game.fresh(0);off.owned.bike=1;let back=Game.restore(off,8000);assert.equal(back.s.cash,0);assert.equal(back.s.market.stock,2);assert.equal(back.offline,2);
 console.log('Market sales, premium allocation, trade accounting, save migration and offline storage passed.');
+
+// The arcade can be used with earned game cash from the beginning; its cap still applies.
+let early=Game.fresh(0);assert.equal(Game.slotLimit(early),0);assert.equal(Game.slot(early,1,()=>0),null);early.cash=9.99;assert.equal(Game.slotLimit(early),0);early.cash=10;assert.equal(Game.slotLimit(early),1);assert.equal(Game.slot(early,2,()=>0),null);assert.equal(Game.slot(early,0,()=>0),null);assert.equal(Game.slot(early,1.5,()=>0),null);assert.equal(Game.slot(early,1,()=>0).net,19);assert.equal(early.cash,29);assert.equal(early.earned,0);assert.equal(early.arcade.plays,1);early.cash=1e12;assert.equal(Game.slotLimit(early),1e9);console.log('Early arcade access and wager limits passed.');

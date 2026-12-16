@@ -1,3 +1,6 @@
+# v0.5.1 — Arcade controls
+Removed the lifetime revenue gate, shared the wager limit between the game rules and UI, added accessible inline validation and form submission, and tested early-game wagering. Existing odds and wager cap retained.
+
 # v0.5 — Energy exchange
 Manual sale and inventory system; market prices on 30-second game clock; six fictional assets with trade fees and cost basis; purchased upgrade view; two energy sales awards. Offline generation now deposits stock. Inventory is an unlimited game abstraction; actual electricity would require storage. Existing balances retained, no double credit for old generation. Small screens can use panel scrolling. Browser visual verification and progression balancing remain outstanding.
 
